@@ -14,6 +14,8 @@ public final class ClientPacketHandlers {
     }
 
     public static void openClassCreator(boolean guildMode) {
+        // Ignore retired automatic opener packets, even from older code.
+        if (!guildMode) return;
         Minecraft minecraft = Minecraft.getInstance();
 
         if (!(minecraft.screen instanceof ClassCreatorScreen)) {

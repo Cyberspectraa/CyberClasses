@@ -41,7 +41,7 @@ public final class CyberClasses {
     }
 
     private void addCreativeBooks(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+        if (!ModCreativeTabs.sharedTabPresent() && event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.COMMON_CLASS_BOOK);
             event.accept(ModItems.UNCOMMON_CLASS_BOOK);
             event.accept(ModItems.RARE_CLASS_BOOK);
